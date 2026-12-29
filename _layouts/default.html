@@ -1,20 +1,15 @@
 <!doctype html>
-<html lang="en">
-
-  {%- include head.html -%}
+<html lang="{{ site.lang | default: 'en' | escape }}">
+  {% include head.html %}
   <body>
-    {%- include header.html -%}
-    <section>
-      <main class="page-content" aria-label="Content"></main>
-        <div class="wrapper">
-          {{ content }}
-        </div>
-      </main>
-    </section>
-    <footer class="site-footer">
-      <div class="wrapper">
-        &copy; 2021 Hero Kong
-      </div>
+    <a class="skip" href="#content">Skip to content</a>
+    {% include header.html %}
+    <main id="content" tabindex="-1">
+      {{ content }}
+    </main>
+    <footer>
+      <span>&copy; {{ site.time | date: "%Y" }} {{ site.author.name | default: site.author | default: site.title | escape }}</span>
+      <a href="#top">Back to top ↑</a>
     </footer>
   </body>
 </html>

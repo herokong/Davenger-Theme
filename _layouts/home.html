@@ -1,47 +1,30 @@
 ---
 layout: default
 ---
-<div class="home">
-
-    <h2 class="post-list-heading">Posts</h2>
-  
-  {%- if site.paginate -%}
-    {%- assign posts = paginator.posts -%}
-  {%- else -%}
-    {%- assign posts = site.posts -%}
-  {%- endif -%}
+{% assign posts = paginator.posts | default: site.posts %}
+{% assign date_format = site.davenger.date_format | default: "%b %-d, %Y" %}
+<h1 class="post-list-heading">Posts</h1>
+<ul class="post-list">
   {% for post in posts %}
-  <ul class="post-list">
-    <li class="post-box"><span class="post-meta">{{ post.date | date: site.davenger.date_format }}</span>
-    <h3>
-      <a class="post-link" href="{{ post.url }}">
-        {{ post.title }}
-      </a>  
-    </h3>
-    <div>
-      <p>
-        {% assign content=post.content %}
-        {{ content | markdownify | strip_html | truncate: 150 }}
-      </p>
-    </div>
+    <li class="post-box">
+      <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format }}</time>
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+      <p>{{ post.description | default: post.excerpt | default: post.content | strip_html | normalize_whitespace | truncatewords: 26, '…' | escape_once }}</p>
     </li>
-  </ul>
-    {% endfor %}
-  
-    {% if site.paginate %}
-      <div class="pager">
-        <ul class="pagination">
-          <li class="pagination-list"><div class="pager-edge">&lt;</div></li>
-        {%- if paginator.previous_page %}
-          <li class="pagination-list"><a href="{{ paginator.previous_page_path | relative_url }}" class="previous-page">{{ paginator.previous_page }}</a></li>
-        {%- else %}
-        {%- endif %}
-          <li class="pagination-list"><div class="current-page">{{ paginator.page }}</div></li>
-        {%- if paginator.next_page %}
-          <li class="pagination-list"><a href="{{ paginator.next_page_path | relative_url }}" class="next-page">{{ paginator.next_page }}</a></li>
-        {%- endif %}
-          <li class="pagination-list"><div class="pager-edge">&gt;</div></li>
-        </ul>
-      </div>
-    {%- endif %}
-  </div>
+  {% else %}
+    <li>No posts yet.</li>
+  {% endfor %}
+</ul>
+{% if paginator.total_pages > 1 %}
+  <nav class="pager" aria-label="Posts">
+    {% if paginator.previous_page %}
+      <a rel="prev" href="{{ paginator.previous_page_path | relative_url }}" aria-label="Previous page">←</a>
+      <a href="{{ paginator.previous_page_path | relative_url }}">{{ paginator.previous_page }}</a>
+    {% endif %}
+    <span aria-current="page">{{ paginator.page }}</span>
+    {% if paginator.next_page %}
+      <a href="{{ paginator.next_page_path | relative_url }}">{{ paginator.next_page }}</a>
+      <a rel="next" href="{{ paginator.next_page_path | relative_url }}" aria-label="Next page">→</a>
+    {% endif %}
+  </nav>
+{% endif %}

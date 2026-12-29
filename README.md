@@ -1,6 +1,6 @@
 # davenger
 
-Welcome to Davenger! This is a simple gem-based theme developed with Jekyll theme. Davenger is using a drop-in css for styling each post.
+Davenger is a small, dark Jekyll theme with gold links, a monospaced site title and a single column of posts. The stylesheet is bundled with the theme.
 
 <img src="https://raw.githubusercontent.com/herokong/Davenger-Theme/master/_screenshot/davenger.png"/>
 
@@ -28,9 +28,9 @@ Or install it yourself as:
 
 ## Usage
 
-After installed davenger, new post can be created in `_posts`. The file name should be in YYYY-MM-DD-TITLE format.
+Add posts to `_posts` using the filename `YYYY-MM-DD-title.md`. Set `description` in the front matter to write your own preview. Otherwise, the theme uses the post excerpt.
 
-About me page can be changed with the `about.md` since `About Me` is a page with its own corresponding `layout`.
+Edit `about.md` for your About page and `_data/home.yml` for the navigation links. Set your title and author in `_config.yml`.
 
 ## Contributing
 

@@ -4,9 +4,6 @@ title: About
 permalink: /about/
 ---
 
-This is Davenger theme. You can find out more info about customizing your Jekyll theme, as well as basic Jekyll usage documentation at [jekyllrb.com](https://jekyllrb.com/)
+I’m [Hero Kong](https://github.com/herokong). I built Davenger as a simple dark theme for Jekyll.
 
-You can find the source code for Davenger at GitHub:
-[davenger](https://github.com/herokong/Davenger-Theme)
-
-[Author Github]: https://github.com/herokong
+You can find the [source code on GitHub](https://github.com/herokong/Davenger-Theme) and learn how to customize the theme in the [Jekyll docs](https://jekyllrb.com/docs/themes/).
